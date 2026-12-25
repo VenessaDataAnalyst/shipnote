@@ -1,0 +1,28 @@
+/* src/Main.css */
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f5f0;
+  --color-ink: #16150f;
+  --color-wasp: #ffcc00;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink;
+  }
+  a,
+  button {
+    @apply cursor-pointer outline-offset-2 focus-visible:outline-2;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply border-2 border-ink bg-wasp px-4 py-2 font-bold hover:bg-ink hover:text-wasp disabled:opacity-50;
+  }
+  .field {
+    @apply w-full border-2 border-ink bg-white px-3 py-2;
+  }
+}

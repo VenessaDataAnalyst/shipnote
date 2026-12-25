@@ -1,0 +1,41 @@
+// schema.prisma
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id          Int          @id @default(autoincrement())
+  slug        String       @unique @default(cuid())
+  releases    Release[]
+  subscribers Subscriber[]
+}
+
+model Release {
+  id          Int       @id @default(autoincrement())
+  version     String
+  headline    String
+  added       String[]
+  improved    String[]
+  fixed       String[]
+  createdAt   DateTime  @default(now())
+  publishedAt DateTime?
+  digestedAt  DateTime?
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      Int
+}
+
+model Subscriber {
+  id          Int       @id @default(autoincrement())
+  email       String
+  token       String    @unique @default(uuid())
+  confirmedAt DateTime?
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      Int
+
+  @@unique([userId, email])
+}
